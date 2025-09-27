@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #f3f3f3;
+        }
+
+        .counter {
+            font-size: 3rem;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .increase {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .decrease {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .reset {
+            background-color: #555;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Counter App</h1>
+    <div class="counter" id="counter">0</div>
+
+    <div>
+        <button class="decrease">Decrease</button>
+        <button class="reset">Reset</button>
+        <button class="increase">Increase</button>
+    </div>
+
+    <script>
+        let count = 0;
+        const counter = document.getElementById("counter");
+
+        const increaseBtn = document.querySelector(".increase");
+        const decreaseBtn = document.querySelector(".decrease");
+        const resetBtn = document.querySelector(".reset");
+
+        increaseBtn.addEventListener("click", () => {
+            count++;
+            counter.textContent = count;
+        });
+
+        decreaseBtn.addEventListener("click", () => {
+            count--;
+            counter.textContent = count;
+        });
+
+        resetBtn.addEventListener("click", () => {
+            count = 0;
+            counter.textContent = count;
+        });
+    </script>
+
+</body>
+
+</html>
